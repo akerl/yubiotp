@@ -8,6 +8,7 @@ import (
 	"github.com/yawn/ykoath"
 )
 
+//revive:disable-next-line:cognitive-complexity
 func listRunner(_ *cobra.Command, _ []string) error {
 	yubikeys, err := ykoath.NewSet()
 	if err != nil {
@@ -21,7 +22,6 @@ func listRunner(_ *cobra.Command, _ []string) error {
 		}
 
 		_, err = y.Select()
-		defer y.Close()
 		if err != nil {
 			return err
 		}

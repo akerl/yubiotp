@@ -1,3 +1,4 @@
+// yubiotp handles requests for Yubikey OTPs
 package main
 
 import (

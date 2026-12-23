@@ -1,6 +1,8 @@
+// Package cmd defines CLI structure
 package cmd
 
 import (
+	"errors"
 	"fmt"
 	"os"
 
@@ -9,9 +11,10 @@ import (
 	"github.com/yawn/ykoath"
 )
 
+//revive:disable-next-line:cognitive-complexity
 func codeRunner(_ *cobra.Command, argv []string) error {
 	if len(argv) != 1 {
-		return fmt.Errorf("provide only one arg")
+		return errors.New("provide only one arg")
 	}
 	name := argv[0]
 
@@ -22,7 +25,6 @@ func codeRunner(_ *cobra.Command, argv []string) error {
 
 	for _, y := range yubikeys {
 		_, err = y.Select()
-		defer y.Close()
 		if err != nil {
 			return err
 		}
@@ -46,7 +48,7 @@ func codeRunner(_ *cobra.Command, argv []string) error {
 		}
 	}
 
-	return fmt.Errorf("no matching code found")
+	return errors.New("no matching code found")
 }
 
 var codeCmd = &cobra.Command{
